@@ -1,1103 +1,446 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MK13 SWS — The Magnum Arrow</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVOBODA 斯沃博達｜Beyond Airsoft. Run a Gun.</title>
+<meta name="description" content="SVOBODA 斯沃博達，2009 年創立於台灣，為真正的蒐藏家打造 1:1 全尺寸 Airsoft 作品。MOA 2026 攤位 B-127：M2 霰彈槍系列首發、M107 MPS 限量 100 把復刻。">
+<meta property="og:title" content="SVOBODA｜Beyond Airsoft. Run a Gun.">
+<meta property="og:description" content="MOA 2026 Booth B-127 · M2 shotgun series debut · M107 MPS limited re-issue, 100 units.">
+<meta property="og:image" content="https://www.svoboda.com.tw/assets/img/og.jpg">
+<meta property="og:url" content="https://www.svoboda.com.tw/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black:    #090A0C;
-    --dark:     #111418;
-    --steel:    #1A1E24;
-    --mid:      #252B34;
-    --ember:    #C8A97E;
-    --ember-dim:#8B6B3D;
-    --silver:   #8A9BAD;
-    --cream:    #D4CFC8;
-    --white:    #EAE8E4;
-    --mono:     'Share Tech Mono', monospace;
-    --display:  'Oswald', sans-serif;
-    --body:     'Crimson Text', Georgia, serif;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--cream);
-    font-family: var(--body);
-    font-size: 18px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ── 雙語切換核心機制 ── */
-  body.lang-en .lang-zh { display: none !important; }
-  body.lang-zh .lang-en { display: none !important; }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(9,10,12,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(184,46,34,0.3);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 2rem; height: 56px;
-  }
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    color: var(--ember);
-    text-transform: uppercase;
-  }
-  .nav-links { display: flex; gap: 2rem; list-style: none; margin-left: auto; margin-right: 2rem; }
-  .nav-links a {
-    font-family: var(--display);
-    font-size: 0.7rem;
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--silver);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--ember); }
-
-  /* 語系切換按鈕樣式 */
-  .lang-switch-btn {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--silver);
-    background: transparent;
-    border: 1px solid rgba(138,155,173,0.3);
-    padding: 0.3rem 0.7rem;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    transition: all 0.2s ease;
-  }
-  .lang-switch-btn:hover {
-    color: var(--ember);
-    border-color: var(--ember);
-    background: rgba(184,46,34,0.1);
-  }
-
-  /* ── HERO ── */
-  #hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: var(--black);
-    overflow: hidden;
-  }
-
-  .reticle {
-    position: absolute;
-    width: 520px; height: 520px;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0.07;
-    animation: reticle-pulse 6s ease-in-out infinite;
-  }
-  @keyframes reticle-pulse {
-    0%,100% { opacity: 0.05; transform: translate(-50%,-50%) scale(1); }
-    50%      { opacity: 0.10; transform: translate(-50%,-50%) scale(1.02); }
-  }
-
-  .hero-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(138,155,173,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(138,155,173,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  .scan-line {
-    position: absolute;
-    left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--ember) 30%, var(--ember) 70%, transparent);
-    opacity: 0;
-    animation: scan 8s linear infinite;
-  }
-  @keyframes scan {
-    0%   { top: -2px; opacity: 0; }
-    5%   { opacity: 0.4; }
-    95%  { opacity: 0.4; }
-    100% { top: 100%; opacity: 0; }
-  }
-
-  .hero-content {
-    position: relative; z-index: 2;
-    text-align: center;
-    padding: 2rem;
-    max-width: 900px;
-  }
-
-  .hero-eyebrow {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.35em;
-    color: var(--ember);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    display: block;
-  }
-
-  .hero-title {
-    font-family: var(--display);
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -0.01em;
-    color: var(--white);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  .hero-title span { color: var(--ember); }
-
-  .hero-subtitle {
-    font-family: var(--display);
-    font-size: clamp(1rem, 2.5vw, 1.6rem);
-    font-weight: 300;
-    letter-spacing: 0.4em;
-    color: var(--silver);
-    text-transform: uppercase;
-    margin-bottom: 3rem;
-  }
-
-  .hero-quote {
-    font-family: var(--body);
-    font-style: italic;
-    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-    color: var(--cream);
-    max-width: 700px;
-    margin: 0 auto 3.5rem;
-    line-height: 1.8;
-    border-left: 2px solid var(--ember);
-    padding-left: 1.5rem;
-    text-align: left;
-  }
-
-  .hero-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    max-width: 820px;
-    margin: 0 auto;
-    border: 1px solid rgba(138,155,173,0.15);
-  }
-  .hero-card {
-    background: rgba(26,30,36,0.8);
-    padding: 1.4rem 1rem;
-    text-decoration: none;
-    transition: background 0.25s;
-    text-align: center;
-    border-right: 1px solid rgba(138,155,173,0.1);
-  }
-  .hero-card:last-child { border-right: none; }
-  .hero-card:hover { background: rgba(184,46,34,0.12); }
-  .hero-card-num {
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    color: var(--ember);
-    display: block;
-    margin-bottom: 0.4rem;
-  }
-  .hero-card-title {
-    font-family: var(--display);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--cream);
-    text-transform: uppercase;
-    display: block;
-  }
-
-  .scroll-down {
-    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-    font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em;
-    color: var(--silver); animation: bob 2s ease-in-out infinite;
-  }
-  .scroll-down::after {
-    content: '';
-    width: 1px; height: 36px;
-    background: linear-gradient(to bottom, var(--ember), transparent);
-  }
-  @keyframes bob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
-
-  /* ── SECTION SCAFFOLD ── */
-  section { position: relative; }
-  .section-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 6rem 2rem;
-  }
-  .section-label {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.35em;
-    color: var(--ember);
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-    display: block;
-  }
-  .section-title {
-    font-family: var(--display);
-    font-size: clamp(2rem, 5vw, 3.6rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--white);
-    text-transform: uppercase;
-    margin-bottom: 3rem;
-  }
-  .section-divider {
-    width: 48px; height: 2px;
-    background: var(--ember);
-    margin-bottom: 2.5rem;
-  }
-
-  .bg-dark  { background: var(--dark); }
-  .bg-steel { background: var(--steel); }
-  .bg-mid   { background: var(--mid); }
-
-  /* ── HISTORY SECTION ── */
-  .unit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: rgba(138,155,173,0.1);
-    margin-bottom: 4rem;
-  }
-  .unit-card {
-    background: var(--dark);
-    padding: 2rem 1.8rem;
-    transition: background 0.2s;
-  }
-  .unit-card:hover { background: rgba(184,46,34,0.06); }
-  .unit-name {
-    font-family: var(--display);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    color: var(--ember);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  .unit-mod {
-    font-family: var(--display);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 0.8rem;
-  }
-  .unit-body { font-size: 0.95rem; color: var(--cream); line-height: 1.75; }
-
-  /* ── ACQUISITION BOX ── */
-  .acq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .acq-item {
-    background: rgba(26,30,36,0.9);
-    border-left: 3px solid var(--ember);
-    padding: 2rem 1.8rem;
-    margin-bottom: 2px;
-  }
-  .acq-q {
-    font-family: var(--display);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--white);
-    letter-spacing: 0.05em;
-    margin-bottom: 0.8rem;
-    text-transform: uppercase;
-  }
-  .acq-a { font-size: 0.95rem; color: var(--cream); line-height: 1.8; }
-
-  /* ── VARIANTS TABLE ── */
-  .spec-table-wrap { overflow-x: auto; margin-top: 2rem; }
-  .spec-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-  .spec-table th {
-    background: var(--ember-dim);
-    color: var(--white);
-    font-family: var(--display);
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.9rem 1rem;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .spec-table td {
-    padding: 0.8rem 1rem;
-    border-bottom: 1px solid rgba(138,155,173,0.1);
-    color: var(--cream);
-    vertical-align: top;
-  }
-  .spec-table tr:nth-child(even) td { background: rgba(255,255,255,0.025); }
-  .spec-table tr:hover td { background: rgba(184,46,34,0.07); }
-  .spec-table td:first-child {
-    font-family: var(--display);
-    color: var(--silver);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .highlight { color: var(--ember); font-weight: 600; }
-
-  /* Core specs bar */
-  .core-specs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1px;
-    background: rgba(138,155,173,0.1);
-    margin-bottom: 3rem;
-  }
-  .core-spec {
-    background: var(--steel);
-    padding: 1.4rem 1.2rem;
-    text-align: center;
-  }
-  .core-spec-val {
-    font-family: var(--display);
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--ember);
-    display: block;
-  }
-  .core-spec-lbl {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    color: var(--silver);
-    text-transform: uppercase;
-    display: block;
-    margin-top: 0.3rem;
-  }
-
-  /* ── BALLISTICS ── */
-  .ballist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
-  .ballist-card {
-    background: var(--steel);
-    padding: 2rem;
-    border-top: 3px solid var(--ember);
-  }
-  .ballist-label {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    color: var(--ember);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  .ballist-name {
-    font-family: var(--display);
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 1rem;
-  }
-  .ballist-stat {
-    display: flex; justify-content: space-between;
-    padding: 0.45rem 0;
-    border-bottom: 1px solid rgba(138,155,173,0.12);
-    font-size: 0.9rem;
-  }
-  .ballist-stat:last-child { border-bottom: none; }
-  .ballist-stat span:first-child { color: var(--silver); }
-  .ballist-stat span:last-child { color: var(--cream); font-weight: 600; }
-
-  .tradeoff-box {
-    background: rgba(184,46,34,0.08);
-    border: 1px solid rgba(184,46,34,0.3);
-    padding: 2rem;
-  }
-  .tradeoff-title {
-    font-family: var(--display);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ember);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  /* ── COMBAT RECORD ── */
-  .combat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(138,155,173,0.1); margin-bottom: 3rem; }
-  .combat-card {
-    background: var(--dark);
-    padding: 2.5rem 2rem;
-  }
-  .combat-op {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.25em;
-    color: var(--ember);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  .combat-name {
-    font-family: var(--display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 1rem;
-  }
-
-  /* Operator quotes */
-  .operator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
-  .operator-card {
-    background: var(--steel);
-    padding: 2rem;
-    border-left: 3px solid var(--ember);
-  }
-  .operator-name {
-    font-family: var(--display);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ember);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
-  }
-  .operator-unit {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    color: var(--silver);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-  .operator-body { font-style: italic; font-size: 0.95rem; color: var(--cream); line-height: 1.8; }
-
-  .field-quote {
-    background: var(--mid);
-    padding: 3rem;
-    border-left: 4px solid var(--ember);
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--cream);
-    line-height: 1.9;
-  }
-  .field-quote cite {
-    display: block;
-    margin-top: 1rem;
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--silver);
-    font-style: normal;
-  }
-
-  /* ── ECOSYSTEM ── */
-  .eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(138,155,173,0.1); }
-  .eco-card {
-    background: var(--dark);
-    padding: 2rem 1.8rem;
-    transition: background 0.2s;
-  }
-  .eco-card:hover { background: rgba(184,46,34,0.07); }
-  .eco-icon {
-    font-family: var(--mono);
-    font-size: 1.8rem;
-    color: var(--ember);
-    margin-bottom: 1rem;
-  }
-  .eco-title {
-    font-family: var(--display);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--white);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.8rem;
-  }
-  .eco-body { font-size: 0.9rem; color: var(--cream); line-height: 1.75; }
-
-  /* ── EPILOGUE / FOOTER ── */
-  #epilogue {
-    background: var(--black);
-    border-top: 1px solid rgba(184,46,34,0.2);
-    text-align: center;
-    padding: 5rem 2rem;
-  }
-  .epilogue-title {
-    font-family: var(--display);
-    font-size: clamp(1.6rem, 4vw, 2.8rem);
-    font-weight: 700;
-    color: var(--white);
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-  }
-  .epilogue-body {
-    max-width: 680px;
-    margin: 0 auto 3rem;
-    font-size: 1rem;
-    color: var(--cream);
-    line-height: 1.9;
-  }
-  .succession {
-    display: inline-flex; align-items: center; gap: 1.5rem;
-    font-family: var(--display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--silver);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 3rem;
-  }
-  .succession .arrow { color: var(--ember); font-size: 1.6rem; }
-  .succession .active { color: var(--white); }
-
-  footer {
-    background: var(--black);
-    border-top: 1px solid rgba(138,155,173,0.08);
-    text-align: center;
-    padding: 1.5rem;
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    color: rgba(138,155,173,0.4);
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    .hero-cards { grid-template-columns: 1fr 1fr; }
-    .unit-grid, .ballist-grid, .combat-grid, .operator-grid, .acq-grid { grid-template-columns: 1fr; }
-    .eco-grid { grid-template-columns: 1fr 1fr; }
-    .nav-links { display: none; }
-    .spec-table { font-size: 0.8rem; }
-    .reticle { width: 320px; height: 320px; }
-  }
+:root{--y:#F8B72D;--bg:#15110f;--bg2:#1e1916;--card:#241e1b;--line:#3a322d;--tx:#f3efeb;--mut:#b4aba4;--k:#231916}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Poppins','Noto Sans TC',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+html[data-lang="zh"] body{font-family:'Noto Sans TC','Poppins',sans-serif}
+html[data-lang="zh"] .en, html[data-lang="en"] .zh{display:none!important}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.H{font-family:'Archivo Black','Noto Sans TC',sans-serif;font-weight:400;letter-spacing:.3px}
+html[data-lang="zh"] .H.zh, html[data-lang="zh"] h1, html[data-lang="zh"] h2, html[data-lang="zh"] h3{font-family:'Noto Sans TC',sans-serif;font-weight:900}
+.kick{color:var(--y);font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--y);transition:.15s}
+.btn.p{background:var(--y);color:var(--k)}
+.btn.s{color:var(--y)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.haz{height:10px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,transparent 12px 24px)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(21,17,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav .logo img{height:34px;width:auto}
+.nav ul{display:flex;list-style:none;gap:22px;font-size:14px;font-weight:600}
+.nav ul a{text-decoration:none;color:var(--mut)}
+.nav ul a:hover{color:var(--tx)}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{background:none;border:0;color:var(--mut);font:600 13px 'Poppins',sans-serif;padding:6px 10px;cursor:pointer}
+.lang button.on{background:var(--y);color:var(--k)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--tx);width:40px;height:36px;font-size:18px;cursor:pointer}
+/* event bar */
+.bar{background:var(--y);color:var(--k);font-weight:700;font-size:14px}
+.bar .wrap{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;text-align:center}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 40px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(1000px 400px at 70% 10%,rgba(248,183,45,.10),transparent 60%)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(32px,5.4vw,62px);line-height:1.08;margin:14px 0 18px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#ddd5ce;max-width:760px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .gun{margin-top:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#191412}
+.hero .gun img{width:100%;max-height:440px;object-fit:contain;margin:0 auto}
+/* sections */
+section.s{padding:80px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.sh{margin-bottom:34px}
+.sh h2{font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin-top:8px}
+.sh p{color:var(--mut);max-width:760px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--y);padding:26px}
+.tag{display:inline-block;background:var(--y);color:var(--k);font-weight:700;font-size:12px;letter-spacing:1.5px;padding:3px 10px;text-transform:uppercase}
+.card h3{font-size:24px;line-height:1.2;margin:14px 0 10px}
+.card p{color:#d9d0c9}
+.card ul{list-style:none;margin-top:14px}
+.card li{padding-left:18px;position:relative;margin-bottom:6px;color:#d9d0c9;font-size:15px}
+.card li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;background:var(--y)}
+.note{border-left:3px solid var(--y);padding:8px 14px;margin:14px 0;font-weight:700;background:rgba(248,183,45,.08)}
+.card img{margin-top:16px;border:1px solid var(--line);width:100%;max-height:440px;object-fit:cover;object-position:50% 30%}
+.big{color:var(--y)}
+.also{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.also div{border:1px solid var(--line);padding:18px 20px}
+.also b{display:block;color:var(--y);font-size:13px;letter-spacing:1.5px;margin-bottom:4px}
+/* products */
+.prod{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.prod .ph{background:#171210;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:contain}
+.prod .bd{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.prod .nm{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prod .nm h3{font-size:24px}
+.st{font-size:11px;font-weight:700;letter-spacing:1.2px;border:1px solid var(--y);color:var(--y);padding:2px 8px;white-space:nowrap}
+.prod .sp{color:var(--mut);font-size:14px;margin-top:10px;flex:1}
+.prod .pr{margin-top:16px;font-size:14px;color:var(--mut)}
+.prod .pr b{font-family:'Archivo Black';font-weight:400;color:var(--tx);font-size:22px;margin-left:6px}
+.dev{margin-top:22px;border:1px dashed var(--line);padding:18px 22px;color:var(--mut);font-size:15px}
+.dev b{color:var(--tx)}
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+.about p{color:#d9d0c9;margin-bottom:14px}
+.quote{border-left:4px solid var(--y);padding:6px 0 6px 18px;margin-top:20px;font-size:20px;line-height:1.45}
+.quote small{display:block;font-size:13px;color:var(--mut);margin-top:6px;font-family:'Poppins','Noto Sans TC',sans-serif}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--mut);font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding-top:2px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.pillars div{border:1px solid var(--line);padding:18px}
+.pillars b{display:block;font-size:17px;margin-bottom:6px}
+.pillars span{color:var(--mut);font-size:14px}
+/* dealer */
+.terms{counter-reset:t;list-style:none}
+.terms li{counter-increment:t;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line);color:#d9d0c9}
+.terms li:before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:'Archivo Black';color:var(--y)}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dl .card h3{font-size:20px}
+.dl .links{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.dl .links a{font-size:14px;padding:9px 16px}
+.dl small{display:block;color:var(--mut);margin-top:8px;font-size:13px}
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.gal .stack{display:grid;gap:16px}
+.gal figure,.walls figure{background:#171210;border:1px solid var(--line)}
+.gal img,.walls img{width:100%;object-fit:cover}
+figcaption{font-size:13px;color:var(--mut);padding:10px 12px}
+.gal figure{display:flex;flex-direction:column}
+.gal figure img{flex:1;min-height:0;height:100%}
+.walls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.walls img{aspect-ratio:7/10}
+.usage{margin-top:22px;border:1px solid var(--y);padding:16px 20px;font-size:15px}
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.person h3{font-size:28px}
+.person .r{color:var(--mut);margin-bottom:16px}
+.person dl div{display:grid;grid-template-columns:110px 1fr;padding:9px 0;border-bottom:1px solid var(--line)}
+.person dt{color:var(--mut);font-size:13px;font-weight:600;letter-spacing:.5px;padding-top:2px}
+.person a{text-decoration:none;border-bottom:1px solid var(--y)}
+.contact>*,.grid2>*,.grid3>*,.dl>*{min-width:0}
+.person dd{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .tl{font-family:'Archivo Black';color:var(--tx);font-size:16px}
+/* responsive */
+@media (max-width:960px){
+ .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+ .nav ul.open{display:flex}
+ .nav ul a{display:block;padding:14px 20px;border-top:1px solid var(--line)}
+ .menu{display:block}
+ .grid2,.grid3,.also,.about,.dl,.contact,.gal{grid-template-columns:1fr}
+ .pillars{grid-template-columns:1fr 1fr}
+ section.s{padding:56px 0}
+}
+@media (max-width:560px){
+ .pillars{grid-template-columns:1fr}
+ .walls{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .walls figcaption{font-size:11px;padding:6px}
+ .nav .logo img{height:28px}
+ .card{padding:20px}
+ .facts div,.person dl div{grid-template-columns:96px 1fr}
+}
 </style>
 </head>
-<body class="lang-en"> <nav>
-  <div class="nav-logo">
-    <span class="lang-en">MK13 SWS &nbsp;/&nbsp; The Magnum Arrow</span>
-    <span class="lang-zh">MK13 SWS ／ 麥格農之箭</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#history"><span class="lang-en">History &amp; Pedigree</span><span class="lang-zh">歷史與血統</span></a></li>
-    <li><a href="#variants"><span class="lang-en">Variant Lineage</span><span class="lang-zh">歷代衍生型</span></a></li>
-    <li><a href="#ballistics"><span class="lang-en">Terminal Ballistics</span><span class="lang-zh">致命彈道學</span></a></li>
-    <li><a href="#combat"><span class="lang-en">Combat Records</span><span class="lang-zh">實戰紀錄</span></a></li>
-    <li><a href="#ecosystem"><span class="lang-en">Tactical Ecosystem</span><span class="lang-zh">戰術生態圈</span></a></li>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="SVOBODA"><img src="assets/img/logo-dark.png" alt="SVOBODA Profession and Perfection" width="300" height="69"></a>
+  <ul id="nav">
+   <li><a href="#moa"><span class="zh">MOA 2026</span><span class="en">MOA 2026</span></a></li>
+   <li><a href="#products"><span class="zh">產品</span><span class="en">Products</span></a></li>
+   <li><a href="#about"><span class="zh">關於我們</span><span class="en">About</span></a></li>
+   <li><a href="#dealers"><span class="zh">經銷合作</span><span class="en">Dealers</span></a></li>
+   <li><a href="#downloads"><span class="zh">資料下載</span><span class="en">Downloads</span></a></li>
+   <li><a href="#media"><span class="zh">媒體專區</span><span class="en">Media</span></a></li>
+   <li><a href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact</span></a></li>
   </ul>
-  <button class="lang-switch-btn" onclick="toggleLanguage()">ZH / EN</button>
-</nav>
-
-<section id="hero">
-  <div class="hero-grid"></div>
-  <div class="scan-line"></div>
-
-  <svg class="reticle" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="260" cy="260" r="250" stroke="#B82E22" stroke-width="1.5"/>
-    <circle cx="260" cy="260" r="160" stroke="#B82E22" stroke-width="1"/>
-    <circle cx="260" cy="260" r="60" stroke="#B82E22" stroke-width="1.5"/>
-    <circle cx="260" cy="260" r="5" fill="#B82E22"/>
-    <line x1="0"   y1="260" x2="195" y2="260" stroke="#B82E22" stroke-width="1.5"/>
-    <line x1="325" y1="260" x2="520" y2="260" stroke="#B82E22" stroke-width="1.5"/>
-    <line x1="260" y1="0"   x2="260" y2="195" stroke="#B82E22" stroke-width="1.5"/>
-    <line x1="260" y1="325" x2="260" y2="520" stroke="#B82E22" stroke-width="1.5"/>
-    <line x1="195" y1="254" x2="195" y2="266" stroke="#B82E22" stroke-width="1"/>
-    <line x1="325" y1="254" x2="325" y2="266" stroke="#B82E22" stroke-width="1"/>
-    <line x1="160" y1="256" x2="160" y2="264" stroke="#B82E22" stroke-width="1"/>
-    <line x1="360" y1="256" x2="360" y2="264" stroke="#B82E22" stroke-width="1"/>
-    <line x1="100" y1="257" x2="100" y2="263" stroke="#B82E22" stroke-width="1"/>
-    <line x1="420" y1="257" x2="420" y2="263" stroke="#B82E22" stroke-width="1"/>
-    <line x1="254" y1="195" x2="266" y2="195" stroke="#B82E22" stroke-width="1"/>
-    <line x1="254" y1="325" x2="266" y2="325" stroke="#B82E22" stroke-width="1"/>
-    <line x1="256" y1="160" x2="264" y2="160" stroke="#B82E22" stroke-width="1"/>
-    <line x1="256" y1="360" x2="264" y2="360" stroke="#B82E22" stroke-width="1"/>
-    <line x1="10"  y1="260" x2="25"  y2="260" stroke="#B82E22" stroke-width="1"/>
-    <line x1="495" y1="260" x2="510" y2="260" stroke="#B82E22" stroke-width="1"/>
-    <line x1="260" y1="10"  x2="260" y2="25"  stroke="#B82E22" stroke-width="1"/>
-    <line x1="260" y1="495" x2="260" y2="510" stroke="#B82E22" stroke-width="1"/>
-    <text x="280" y="30"  font-family="Share Tech Mono" font-size="12" fill="#B82E22" opacity="0.8">1000m</text>
-    <text x="280" y="50"  font-family="Share Tech Mono" font-size="10" fill="#B82E22" opacity="0.5">1200m</text>
-    <text x="280" y="68"  font-family="Share Tech Mono" font-size="10" fill="#B82E22" opacity="0.3">1500m</text>
-  </svg>
-
-  <div class="hero-content">
-    <span class="hero-eyebrow lang-en">NSWC Crane &nbsp;/&nbsp; .300 Winchester Magnum &nbsp;/&nbsp; SOCOM Precision Sniper Weapon System</span>
-    <span class="hero-eyebrow lang-zh">NSWC Crane ／ .300 Winchester Magnum ／ SOCOM 制式遠程狙擊系統</span>
-    
-    <h1 class="hero-title">MK<span>13</span></h1>
-    
-    <p class="hero-subtitle lang-en">Sniper Weapon System &nbsp;/&nbsp; The Magnum Arrow</p>
-    <p class="hero-subtitle lang-zh">Sniper Weapon System ／ 麥格農之箭</p>
-    
-    <blockquote class="hero-quote lang-en">
-      It was not birthed by a defense conglomerate inside a closed laboratory. Instead, it was an operational masterpiece driven by the tactical pain points of front-line operators, meticulously handcrafted by master gunsmiths at NSWC Crane using top-tier Commercial Off-The-Shelf (COTS) components. This is the chronicle of a bottom-up procurement victory that subverted traditional military bureaucracy to claim the throne of medium-caliber bolt-action sniper weapons.
-    </blockquote>
-    <blockquote class="hero-quote lang-zh">
-      它不是軍火巨頭在實驗室裡閉門造車的產物，而是前線士兵根據經驗提出需求、再由 NSWC Crane 使用頂級民間現貨改裝出來的戰術藝術品。這是一段由下而上、顛覆美軍官僚採購體制的中口徑栓動狙擊槍王座傳奇。
-    </blockquote>
-    
-    <div class="hero-cards">
-      <a href="#history" class="hero-card">
-        <span class="hero-card-num">01</span>
-        <span class="hero-card-title lang-en">History &amp; Pedigree</span>
-        <span class="hero-card-title lang-zh">歷史與血統</span>
-      </a>
-      <a href="#variants" class="hero-card">
-        <span class="hero-card-num">02</span>
-        <span class="hero-card-title lang-en">Variant Lineage</span>
-        <span class="hero-card-title lang-zh">神秘的早期衍生型</span>
-      </a>
-      <a href="#ballistics" class="hero-card">
-        <span class="hero-card-num">03</span>
-        <span class="hero-card-title lang-en">Terminal Ballistics</span>
-        <span class="hero-card-title lang-zh">致命彈道學</span>
-      </a>
-      <a href="#combat" class="hero-card">
-        <span class="hero-card-num">04</span>
-        <span class="hero-card-title lang-en">Combat Records</span>
-        <span class="hero-card-title lang-zh">實戰紀錄</span>
-      </a>
-    </div>
+  <div style="display:flex;gap:10px;align-items:center">
+   <div class="lang" role="group" aria-label="Language"><button data-set="zh">中</button><button data-set="en">EN</button></div>
+   <button class="menu" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </div>
-  <div class="scroll-down">SCROLL</div>
+ </div>
+</header>
+
+<div class="bar" id="top"><div class="wrap">
+ <span>MOA 2026</span>
+ <span class="zh">台北世貿一館・攤位 B-127</span><span class="en">Taipei World Trade Center Hall 1 · Booth B-127</span>
+ <span class="zh">12/4（五）– 12/6（日）10:00–18:00</span><span class="en">Dec 4–6, 2026 · 10:00–18:00</span>
+</div></div>
+
+<section class="hero">
+ <div class="wrap">
+  <div class="kick"><span class="zh">MOA 2026 重點發表</span><span class="en">MOA 2026 Announcements</span></div>
+  <h1 class="zh">斯沃博達首發 <em>M2 霰彈槍</em>概念槍系列，<em>M107 MPS</em> 睽違十年限量 100 把回歸</h1>
+  <h1 class="en H">SVOBODA debuts <em>M2 shotgun</em> concepts and brings back the <em>M107 MPS</em>: 100 units only</h1>
+  <p class="lead zh">2009 年創立於台灣，斯沃博達只為真正的蒐藏家打造 1:1 全尺寸 Airsoft 作品。外面像真，裡面也像真。</p>
+  <p class="lead en">Since 2009, SVOBODA has built full-scale, 1:1 airsoft replicas in Taiwan for serious collectors. Real outside, real inside.</p>
+  <div class="cta">
+   <a class="btn p" href="#moa"><span class="zh">看展會發表</span><span class="en">See what's new</span></a>
+   <a class="btn s" href="#dealers"><span class="zh">經銷合作洽詢</span><span class="en">Become a dealer</span></a>
+  </div>
+ </div>
+ <div class="gun"><img src="assets/img/m107.jpg" alt="SVOBODA M107" width="1800" height="772"></div>
+</section>
+<div class="haz"></div>
+
+<section class="s" id="moa">
+ <div class="wrap">
+  <div class="sh">
+   <div class="kick">MOA 2026 · B-127</div>
+   <h2 class="zh">本屆展會發表</h2><h2 class="en H">What's new at MOA 2026</h2>
+  </div>
+  <div class="grid2">
+   <article class="card">
+    <span class="tag"><span class="zh">全球首發</span><span class="en">World debut</span></span>
+    <h3 class="zh">M2 半自動霰彈槍系列</h3><h3 class="en H">M2 Semi-Auto Shotgun Series</h3>
+    <p class="zh">四款概念槍，具備半自動、後座力與拋殼功能，瓦斯／CO2 動力，鋁合金機匣，五種配色。開發進行中，預計 2027 年發表。</p>
+    <p class="en">Four concepts with semi-auto action, recoil and shell ejection. Gas / CO2 powered, aluminum receiver, five colorways. Development in progress; target release 2027.</p>
+    <ul class="zh">
+     <li><b>競技版</b>：21 吋槍管、8+1 發、光纖準星</li>
+     <li><b>固定托戰術版</b>：18.5 吋槍管、7+1 發、M-LOK 護木</li>
+     <li><b>伸縮托戰術版</b>：18.5 吋槍管、7+1 發、M4 相容伸縮托</li>
+     <li><b>捍衛者</b>：14 吋槍管、5+1 發、鳥頭型握把</li>
+    </ul>
+    <ul class="en">
+     <li><b>Competition</b>: 21" barrel, 8+1, fiber-optic sight</li>
+     <li><b>Tactical (Fixed Stock)</b>: 18.5" barrel, 7+1, M-LOK</li>
+     <li><b>Tactical (Telescoping)</b>: 18.5" barrel, 7+1, M4-compatible stock</li>
+     <li><b>Defender</b>: 14" barrel, 5+1, bird's-head grip</li>
+    </ul>
+    <img src="assets/img/m2-wall.jpg" alt="SVOBODA M2 concept wall at MOA 2026" loading="lazy" width="857" height="1120">
+   </article>
+   <article class="card">
+    <span class="tag"><span class="zh">限量復刻</span><span class="en">Limited re-issue</span></span>
+    <h3 class="zh">M107 MPS：<span class="big">限量 100 把</span>，2027 Q2</h3><h3 class="en H">M107 MPS: <span class="big">100 units</span>, Q2 2027</h3>
+    <p class="zh">斯沃博達上一次供應 M107 Modular Power System 已是十年前。此次復刻以原版為基礎，針對已知缺點進行改良，全球僅 100 把。</p>
+    <p class="en">SVOBODA last supplied the M107 Modular Power System ten years ago. The re-issue builds on the original design, with its known shortcomings re-engineered. 100 units worldwide.</p>
+    <div class="note zh">因台灣法規限制，M107 MPS 僅供應海外市場，不在台灣發售。</div>
+    <div class="note en">Available to overseas markets only; not sold in Taiwan due to local regulations.</div>
+    <p class="zh">詳細規格與價格以上市前公布為準。海外經銷商請與我們聯繫登記意向。</p>
+    <p class="en">Full specifications and pricing will be announced before launch. Overseas dealers: contact us to register interest.</p>
+    <img src="assets/img/m107.jpg" alt="SVOBODA M107" loading="lazy" width="1800" height="772">
+    <div class="cta" style="margin-top:18px"><a class="btn p" href="#contact"><span class="zh">登記經銷意向</span><span class="en">Register dealer interest</span></a></div>
+   </article>
+  </div>
+  <div class="also">
+   <div><b><span class="zh">首度公開</span><span class="en">First showing</span></b><span class="zh">M40 實槍打樣</span><span class="en">M40 prototype</span></div>
+   <div><b><span class="zh">開發中</span><span class="en">In development</span></b><span class="zh">M82A2，預計 2027 年發表</span><span class="en">M82A2, due 2027</span></div>
+   <div><b><span class="zh">下一把槍，有你一票！</span><span class="en">SVOBODA's Next Gun?</span></b><span class="zh">到攤位掃碼投票，決定斯沃博達的下一款作品</span><span class="en">Scan the QR code at the booth and vote for our next model</span></div>
+  </div>
+ </div>
 </section>
 
-<section id="history" class="bg-dark">
-  <div class="section-inner">
-    <span class="section-label lang-en">Page 01 &nbsp;/&nbsp; History &amp; Pedigree</span>
-    <span class="section-label lang-zh">分頁 01 ／ 歷史與血統</span>
-    
-    <h2 class="section-title lang-en">Operational Requirements<br>&amp; Procurement Politics</h2>
-    <h2 class="section-title lang-zh">部隊需求與<br>採購政治學</h2>
-    <div class="section-divider"></div>
-
-    <div class="unit-grid">
-      <div class="unit-card">
-        <div class="unit-name lang-en">US Navy SEALs — Naval Special Warfare</div>
-        <div class="unit-name lang-zh">Navy SEALs</div>
-        <div class="unit-mod lang-en">Genesis of the Mod 0 / Mod 1</div>
-        <div class="unit-mod lang-zh">Mod 0 / Mod 1 的誕生</div>
-        <p class="unit-body lang-en">In the late 1980s and early 1990s, Naval Special Warfare Command identified that standard-issue 7.62mm NATO rifles suffered severe windage deflection in intense maritime crosswinds during VBSS and coastal reconnaissance operations. Operators also lacked the long-range kinetic energy needed to defeat ship bulkheads and fortified barriers — prompting a direct request to NSWC Crane for a dedicated .300 Win Mag platform.</p>
-        <p class="unit-body lang-zh">1980年代末至1990年代初，海軍特戰司令部發現現役 7.62mm NATO 口徑步槍在海上反恐、VBSS 或海岸偵察時，面對強勁海風時風偏過大，且缺乏穿透敵艦艙門與掩體的遠程重火力，因而向 Crane 提出定制 .300 Win Mag 狙擊槍需求。</p>
-      </div>
-      
-      <div class="unit-card">
-        <div class="unit-name">75th Ranger Regiment</div>
-        <div class="unit-mod lang-en">The Mod 2 Urgent Operational Requirement</div>
-        <div class="unit-mod lang-zh">Mod 2 的應急急單</div>
-        <p class="unit-body lang-en">During the early phases of the Global War on Terrorism, the Army's premier light infantry raid unit required a medium-caliber sniper system combining high terminal performance with vehicular portability. NSWC Crane used a "parts-bin" approach, introducing the British AI AICS 2.0 Olive Drab folding chassis onto the Remington 700 long-action receiver for the first time.</p>
-        <p class="unit-body lang-zh">GWOT 爆發初期，遊騎兵等陸軍特戰單位急需兼具高威力與載具便攜性的中口徑狙擊系統。NSWC Crane 採取「零件庫 scavenging」的過渡手段，首次將英國 AI 公司的 AICS 2.0 綠色折疊底盤引入雷明頓 700 長行程槍機。</p>
-      </div>
-      
-      <div class="unit-card">
-        <div class="unit-name lang-en">NSW / SEALs Transitional Bridge</div>
-        <div class="unit-name lang-zh">NSW / SEALs 轉型橋樑</div>
-        <div class="unit-mod lang-en">Mod 3 &amp; Mod 4 Development</div>
-        <div class="unit-mod lang-zh">Mod 3 &amp; Mod 4 的摸索</div>
-        <p class="unit-body lang-en">Serving as the bridge between the traditional McMillan fixed fiberglass stock and the modern AICS chassis, the Mod 3 remains exceptionally rare — only approximately 50 rifles were produced worldwide. In a notable engineering detail, Crane also produced a mirror-image left-hand variant, officially designated MK13 Mod 4 in U.S. military documentation.</p>
-        <p class="unit-body lang-zh">作為從 McMillan 固定槍托向 AICS 底盤轉型的試水作，Mod 3 全球產量僅約 50 支。更為罕見的是，Crane 為左撇子特戰隊員打造了鏡像設計變體，並在美軍官方手冊中正式賦予「MK13 Mod 4」的制式編號。</p>
-      </div>
-      
-      <div class="unit-card">
-        <div class="unit-name lang-en">SOCOM Joint Special Operations</div>
-        <div class="unit-name lang-zh">SOCOM 全特戰聯合</div>
-        <div class="unit-mod lang-en">The Mod 5 Golden Era</div>
-        <div class="unit-mod lang-zh">Mod 5 的黃金時期</div>
-        <p class="unit-body lang-en">As counterterrorism operations intensified, the Mod 5 integrated an FDE AICS 2.0 chassis, dedicated suppressor interface, and the highly reliable M16-style extractor — becoming the SOCOM-wide standard jointly adopted by Navy SEALs, Rangers, and MARSOC as the definitive long-range precision weapon.</p>
-        <p class="unit-body lang-zh">反恐戰爭白熱化後，Mod 5 整合 FDE AICS 2.0 底座、特製消音器接口與高可靠性 M16 式抓殼鈎，正式加冕為 SOCOM 戰術通用標準，成為遊騎兵、海豹、MARSOC 共同依賴的遠程狙擊武器。</p>
-      </div>
-      
-      <div class="unit-card" style="grid-column: 1 / -1;">
-        <div class="unit-name lang-en">USMC — United States Marine Corps</div>
-        <div class="unit-name lang-zh">USMC 海軍陸戰隊</div>
-        <div class="unit-mod lang-en">The Mod 7 Strategic Overhaul</div>
-        <div class="unit-mod lang-zh">Mod 7 的精準換裝</div>
-        <p class="unit-body lang-en">The M40A6's 7.62mm NATO chambering left conventional Marine Scout Snipers unable to counter enemy machine gun fire networks beyond 1,000 meters in the mountains of Afghanistan. Marine Corps leadership ultimately set aside five decades of M40 lineage loyalty, authorizing the procurement of 356 MK13 Mod 7 systems in 2018 — adopting the platform that the SEALs had proven in combat and fully displacing the legacy sniper role.</p>
-        <p class="unit-body lang-zh">常規海陸的 M40A6 因 7.62 NATO 口徑限制，在阿富汗戰場完全無法與 1,000 公尺外的敵方機槍火網抗衡。海陸高層最終放下固守半世紀的 M40 血統，於 2018 年撥款採購 356 把最新的 MK13 Mod 7 系統，全面換裝制式遠程狙擊裝備。</p>
-      </div>
-    </div>
-
-    <span class="section-label lang-en" style="margin-top:3rem;">Technical Selection &amp; Bureaucratic Constraints</span>
-    <span class="section-label lang-zh" style="margin-top:3rem;">體制夾縫中的技術選擇</span>
-    <h3 class="section-title lang-en" style="font-size:1.8rem; margin-bottom:2rem;">Procurement Politics Decoded</h3>
-    <h3 class="section-title lang-zh" style="font-size:1.8rem; margin-bottom:2rem;">採購政治學解碼</h3>
-    
-    <div class="acq-grid">
-      <div class="acq-item">
-        <div class="acq-q lang-en">Why Retain the Remington 700 Long Action Footprint?</div>
-        <div class="acq-q lang-zh">為何堅持雷明頓 700 長行程系統？</div>
-        <p class="acq-a lang-en">Since Vietnam, NSWC Crane gunsmiths had accumulated deep institutional knowledge of the Remington 700 receiver's tolerances, with specialized tooling and blueprinting techniques already in place. Critically, the receiver's "Three Rings of Steel" safety architecture — bolt face enclosing the case head, barrel shank enclosing the bolt, and receiver enclosing the barrel — provided unmatched rigidity and containment for the brutal chamber pressures of .300 Win Mag.</p>
-        <p class="acq-a lang-zh">自越戰以來，美軍工匠對雷明頓 700 機匣的高度熟悉進而產生強烈後勤依賴，擁有現成工具機與工藝盲區調校技術。其「鋼鐵三道環」安全結構能為承受高膛壓的 .300 Win Mag 提供無可比擬的剛性與安全保障。</p>
-      </div>
-      
-      <div class="acq-item">
-        <div class="acq-q lang-en">Why the AICS Chassis Rather Than a Complete British AI Rifle?</div>
-        <div class="acq-q lang-zh">為何採用 AICS 槍托卻不買整把英國原廠槍？</div>
-        <p class="acq-a lang-en">Procuring a complete foreign-manufactured weapon would trigger the Buy American Act's stringent review process, adding years to the acquisition timeline. By categorizing the AICS as an accessory attached to a domestically-produced barreled action, Crane bypassed that bureaucratic bottleneck entirely. Technically, the AICS's integral aluminum V-block bedding eliminated the precision drift caused by epoxy glass-bedding failures under repeated .300 WM recoil — a problem endemic to traditional fiberglass stocks.</p>
-        <p class="acq-a lang-zh">直接引進外國完整武器會觸發《購買美國貨法案》的官僚審查，流程動輒數年。而將其拆分為「國產機匣與槍管」搭配「作為附件購入的外國槍托」則能快速繞過法規。技術上，AICS 內建一體成型 V 型鋁合金置槍槽徹底解決了傳統玻璃纖維槍托的精度飄移問題。</p>
-      </div>
-    </div>
+<section class="s alt" id="products">
+ <div class="wrap">
+  <div class="sh">
+   <div class="kick"><span class="zh">主力產品</span><span class="en">Flagship lineup</span></div>
+   <h2 class="zh">從 2009 年至今，只有三款主力作品</h2><h2 class="en H">Three flagships since 2009. By choice.</h2>
+   <p class="zh">我們不浮濫製造，而是把每一個故事完整陳述，讓每一把作品都能成為經典。</p>
+   <p class="en">We don't mass-produce. We tell each story in full, so every piece can become a classic.</p>
   </div>
+  <div class="grid3">
+   <article class="prod">
+    <div class="ph"><img src="assets/img/m107.jpg" alt="SVOBODA M107" loading="lazy" width="1800" height="772"></div>
+    <div class="bd">
+     <div class="nm"><h3 class="H">M107</h3><span class="st"><span class="zh">熱銷中</span><span class="en">Best seller</span></span></div>
+     <p class="sp zh">6mm・半自動・外接鋼瓶 CO2／HPA・後座力・拋殼・1:1 全尺寸・約 10 kg<br>槍管 29／20 吋・黑／FDE／鎢鋼灰，共六款・附塑膠槍箱</p>
+     <p class="sp en">6mm · semi-auto · external CO2 / HPA · recoil · shell ejection · 1:1 · approx. 10 kg<br>29" / 20" barrel · Black, FDE, Tungsten Grey (six variants) · hard case included</p>
+     <div class="pr"><span class="zh">建議售價</span><span class="en">MSRP</span><b class="zh">NT$55,000</b><b class="en">US$1,800</b></div>
+    </div>
+   </article>
+   <article class="prod">
+    <div class="ph"><img src="assets/img/m200.jpg" alt="SVOBODA M200" loading="lazy" width="1800" height="660"></div>
+    <div class="bd">
+     <div class="nm"><h3 class="H">M200</h3><span class="st"><span class="zh">少量現貨</span><span class="en">Limited stock</span></span></div>
+     <p class="sp zh">6mm・栓動・瓦斯動力・後座力・拋殼・1:1 全尺寸・約 10 kg<br>黑／FDE・附塑膠槍箱</p>
+     <p class="sp en">6mm · bolt-action · gas · recoil · shell ejection · 1:1 · approx. 10 kg<br>Black, FDE · hard case included</p>
+     <div class="pr"><span class="zh">建議售價</span><span class="en">MSRP</span><b class="zh">NT$42,000</b><b class="en">US$1,400</b></div>
+    </div>
+   </article>
+   <article class="prod">
+    <div class="ph"><img src="assets/img/mk13.jpg" alt="SVOBODA MK13 Mod 5" loading="lazy" width="1800" height="772"></div>
+    <div class="bd">
+     <div class="nm"><h3 class="H">MK13 MOD 5</h3><span class="st"><span class="zh">新品</span><span class="en">New</span></span></div>
+     <p class="sp zh">6mm・栓動・瓦斯動力・拋殼・1:1 全尺寸・約 7 kg<br>FDE</p>
+     <p class="sp en">6mm · bolt-action · gas · shell ejection · 1:1 · approx. 7 kg<br>FDE</p>
+     <div class="pr"><span class="zh">建議售價</span><span class="en">MSRP</span><b class="zh">NT$29,800</b><b class="en">US$980</b></div>
+    </div>
+   </article>
+  </div>
+  <div class="dev zh"><b>開發中：</b>M82A2（預計 2027）・M2 霰彈槍系列（預計 2027）・M107 MPS（2027 Q2，僅海外）。上市時間與規格以實際商品為準。價格為建議售價（未稅），自 2027/2/1 起調漲 5%。</div>
+  <div class="dev en"><b>In development:</b> M82A2 (2027) · M2 shotgun series (2027) · M107 MPS (Q2 2027, overseas only). Release dates and specifications subject to final product. MSRP shown; a 5% price adjustment takes effect Feb 1, 2027.</div>
+ </div>
 </section>
 
-<section id="variants" class="bg-steel">
-  <div class="section-inner">
-    <span class="section-label lang-en">Page 02 &nbsp;/&nbsp; Variant Lineage</span>
-    <span class="section-label lang-zh">分頁 02 ／ 早期衍生型與規格</span>
-    <h2 class="section-title lang-en">The Gunsmith's Masterwork</h2>
-    <h2 class="section-title lang-zh">工藝大師的傑作</h2>
-    <div class="section-divider"></div>
-
-    <div class="core-specs">
-      <div class="core-spec">
-        <span class="core-spec-val">Rem 700</span>
-        <span class="core-spec-lbl lang-en">Barreled Action</span>
-        <span class="core-spec-lbl lang-zh">基礎槍機</span>
-      </div>
-      <div class="core-spec">
-        <span class="core-spec-val">.300 WM</span>
-        <span class="core-spec-lbl lang-en">Standard Caliber</span>
-        <span class="core-spec-lbl lang-zh">標準口徑</span>
-      </div>
-      <div class="core-spec">
-        <span class="core-spec-val lang-en">26.5 in</span>
-        <span class="core-spec-val lang-zh">26.5"</span>
-        <span class="core-spec-lbl lang-en">Barrel Length (Lilja)</span>
-        <span class="core-spec-lbl lang-zh">槍管長度（Lilja）</span>
-      </div>
-      <div class="core-spec">
-        <span class="core-spec-val">1:10</span>
-        <span class="core-spec-lbl lang-en">Rifling Twist Rate</span>
-        <span class="core-spec-lbl lang-zh">膛線扭率</span>
-      </div>
-      <div class="core-spec">
-        <span class="core-spec-val">1,300m+</span>
-        <span class="core-spec-lbl lang-en">Effective Range</span>
-        <span class="core-spec-lbl lang-zh">有效射程</span>
-      </div>
-      <div class="core-spec">
-        <span class="core-spec-val lang-en">5 Rnd</span>
-        <span class="core-spec-val lang-zh">5發</span>
-        <span class="core-spec-lbl lang-en">Detachable Box Magazine</span>
-        <span class="core-spec-lbl lang-zh">彈匣容量</span>
-      </div>
+<section class="s" id="about">
+ <div class="wrap">
+  <div class="about">
+   <div>
+    <div class="kick"><span class="zh">關於斯沃博達</span><span class="en">About SVOBODA</span></div>
+    <h2 class="H" style="font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:10px 0 20px">Beyond Airsoft.<br>Run a Gun.</h2>
+    <div class="zh">
+     <p>斯沃博達 2009 年創立於台灣新北市。從第一天開始，我們就堅持精確與創新：每一款作品都根據實槍由內而外採寸，精度達 0.01 mm（一條）等級，每一套系統都由我們獨家研發。這造就了斯沃博達獨特的品牌價值，不只是玩具槍。</p>
+     <p>我們希望與認同斯沃博達的朋友相遇。</p>
     </div>
-
-    <div class="spec-table-wrap">
-      <table class="spec-table">
-        <thead>
-          <tr>
-            <th>
-              <span class="lang-en">Component / Attribute</span>
-              <span class="lang-zh">規格項目</span>
-            </th>
-            <th>Mod 2<br><small style="opacity:.7">Ranger / Army</small></th>
-            <th>
-              Mod 3<br>
-              <small style="opacity:.7" class="lang-en">NSW/SEALs Transitional</small>
-              <small style="opacity:.7" class="lang-zh">NSW / SEALs 過渡型</small>
-            </th>
-            <th>
-              Mod 5<br>
-              <small style="opacity:.7" class="lang-en">SOCOM Standard</small>
-              <small style="opacity:.7" class="lang-zh">SOCOM 廣泛標準型</small>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="lang-en">Chassis / Stock</span><span class="lang-zh">底盤／槍托</span></td>
-            <td><span class="lang-en">AICS 2.0 Folding (Olive Drab)</span><span class="lang-zh">AICS 2.0 折疊式（OD Green）</span></td>
-            <td><span class="lang-en">McMillan A2 Fixed Fiberglass</span><span class="lang-zh">主要 McMillan A2 固定式</span></td>
-            <td class="highlight"><span class="lang-en">AICS 2.0 Folding (FDE)</span><span class="lang-zh">AICS 2.0 折疊式（FDE 深土色）</span></td>
-          </tr>
-          <tr>
-            <td><span class="lang-en">Chamber</span><span class="lang-zh">腔室 (Chamber)</span></td>
-            <td>A191</td>
-            <td><span class="lang-en">Similar to early variants</span><span class="lang-zh">類似早期型</span></td>
-            <td class="highlight"><span class="lang-en">MK248 Mod 1 optimized</span><span class="lang-zh">MK248 Mod 1 優化</span></td>
-          </tr>
-          <tr>
-            <td><span class="lang-en">Extractor</span><span class="lang-zh">抓殼鈎</span></td>
-            <td>Sako-style</td>
-            <td>Sako-style</td>
-            <td class="highlight"><span class="lang-en">M16-style (max reliability)</span><span class="lang-zh">類M16型（可靠性極高）</span></td>
-          </tr>
-          <tr>
-            <td><span class="lang-en">Rail System</span><span class="lang-zh">導軌系統</span></td>
-            <td><span class="lang-en">Remington MARS 30 MOA (early)</span><span class="lang-zh">早期 Remington MARS 30 MOA</span></td>
-            <td><span class="lang-en">MIRS / MARS Rev B (later)</span><span class="lang-zh">後期 MIRS / MARS Rev B</span></td>
-            <td>Remington MARS 20 MOA / Badger IMUNS</td>
-          </tr>
-          <tr>
-            <td><span class="lang-en">Suppressor Compatibility</span><span class="lang-zh">槍口抑制器相容</span></td>
-            <td><span class="lang-en">Limited (not MK11-compatible)</span><span class="lang-zh">有限（不適合 MK11）</span></td>
-            <td><span class="lang-en">MK11 suppressor compatible</span><span class="lang-zh">支援 MK11 抑制器</span></td>
-            <td class="highlight"><span class="lang-en">Fully optimized — standard KAC MK11 QD</span><span class="lang-zh">高度優化，標配 KAC MK11 快拆消音器</span></td>
-          </tr>
-          <tr>
-            <td><span class="lang-en">Primary Users</span><span class="lang-zh">主要使用者</span></td>
-            <td>75th Ranger Regiment</td>
-            <td><span class="lang-en">NSW / SEALs (L/R-hand Mod 3/4)</span><span class="lang-zh">NSW / SEALs（左右手版本）</span></td>
-            <td class="highlight"><span class="lang-en">SOCOM-wide (Navy / Army / MARSOC)</span><span class="lang-zh">SOCOM 廣泛（Navy / Army / MARSOC）</span></td>
-          </tr>
-          <tr>
-            <td><span class="lang-en">Production Volume</span><span class="lang-zh">生產數量</span></td>
-            <td><span class="lang-en">Limited — transitional "parts-bin"</span><span class="lang-zh">有限，過渡型</span></td>
-            <td><span class="lang-en">Extremely rare (~50 rifles)</span><span class="lang-zh">極少（約 50 支）</span></td>
-            <td class="highlight"><span class="lang-en">Mass-produced — SOF standard</span><span class="lang-zh">大量生產，特戰標準型</span></td>
-          </tr>
-          <tr>
-            <td><span class="lang-en">Primary Optic</span><span class="lang-zh">光學配置</span></td>
-            <td><span class="lang-en">Leupold 4.5-14x FFP (A191 BDC)</span><span class="lang-zh">Leupold 4.5-14x FFP</span></td>
-            <td><span class="lang-en">Unit-dependent</span><span class="lang-zh">視部署單位而定</span></td>
-            <td>Nightforce NXS 3.5-15x / 5.5-22x</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="en">
+     <p>SVOBODA was founded in 2009 in New Taipei City, Taiwan. From day one we have held to precision and innovation: every model is measured from the real firearm, inside and out, to a tolerance of 0.01 mm, and every system is developed entirely in-house. That is what makes SVOBODA more than a toy gun.</p>
+     <p>We look forward to meeting those who share what SVOBODA stands for.</p>
     </div>
-
-    <div style="margin-top:3rem; background: var(--mid); padding:2.5rem; border-left:3px solid var(--ember);">
-      <div class="unit-name lang-en" style="margin-bottom:0.8rem;">NSWC Crane Craftsmanship: The Blueprinting Standard</div>
-      <div class="unit-name lang-zh" style="margin-bottom:0.8rem;">🔧 NSWC Crane 的手工工匠精神</div>
-      <p class="unit-body lang-en">The MK13's exceptional accuracy originates in the meticulous "blueprinting" process executed by Crane's master gunsmiths on every single receiver: re-cutting commercial receiver threads to precision tolerances, hand-lapping bolt-to-receiver contact surfaces to 100% engagement, and trueing the recoil lug perpendicularity. The conversion from a Sako-style to an M16-style extractor — machining a wider engagement groove into the bolt face — definitively eliminated the catastrophic case-head slippage that plagued earlier extractors under the brutal chamber pressures generated by .300 Win Mag in sand and extreme-heat environments.</p>
-      <p class="unit-body lang-zh">MK13 的強大精度源自 Crane 鶴分部頂級槍匠對每一把槍執行的「藍圖化（Blueprinting）」工序：將原始商業機匣的螺紋重新車削、手工研磨槍機與機匣接觸面至100%貼合、微調後座力凸塊的垂直度公差。特別是將 Sako 改良為 M16 式抓殼鈎，在槍機頭開出更寬的咬合槽，徹底杜絕了在沙塵、高膛壓環境下麥格農彈殼因拉殼鈎打滑而卡殼的戰場致命隱患。</p>
-    </div>
+    <div class="quote"><span class="zh">「斯沃博達為了帶給真正蒐藏家無限驚喜而存在。」</span><span class="en">“SVOBODA exists to bring endless surprises to true collectors.”</span><small><span class="zh">陳智昱 Kurt Chen，業務代表</span><span class="en">Kurt Chen, Sales Representative</span></small></div>
+   </div>
+   <dl class="facts">
+    <div><dt><span class="zh">創立</span><span class="en">Founded</span></dt><dd><span class="zh">2009 年・台灣新北市</span><span class="en">2009 · New Taipei City, Taiwan</span></dd></div>
+    <div><dt><span class="zh">產地</span><span class="en">Made in</span></dt><dd><span class="zh">台灣製造・內部技師手工打造</span><span class="en">Taiwan, hand-built in-house</span></dd></div>
+    <div><dt><span class="zh">授權</span><span class="en">Licenses</span></dt><dd><span class="zh">取得 Barrett（巴瑞特）及 CheyTac（夏伊戰術）Airsoft 開發授權</span><span class="en">Official airsoft development licenses from Barrett and CheyTac</span></dd></div>
+    <div><dt><span class="zh">海外經銷</span><span class="en">Distribution</span></dt><dd><span class="zh">英國・德國・美國（德州）・日本・香港</span><span class="en">UK · Germany · USA (Texas) · Japan · Hong Kong</span></dd></div>
+   </dl>
   </div>
+  <div class="pillars">
+   <div><b class="zh">外觀完全擬真</b><b class="en">True to the original</b><span class="zh">尺寸、重量感與材質都與實槍一致。</span><span class="en">Size, weight and materials match the real firearm.</span></div>
+   <div><b class="zh">操作如同實槍</b><b class="en">Operates like the real thing</b><span class="zh">在法規允許的範圍內，操作步驟與手感最接近實槍。</span><span class="en">Within legal limits, the operation and feel come as close as possible.</span></div>
+   <div><b class="zh">拆開依然像真</b><b class="en">Real inside, too</b><span class="zh">內部結構依舊擬真，這是我們最大的不同。</span><span class="en">The internals stay true to the original. That is our biggest difference.</span></div>
+   <div><b class="zh">防止改造・嚴格守法</b><b class="en">Designed to prevent modification</b><span class="zh">設計上即防止改造，並遵守相關法規。</span><span class="en">Anti-modification by design and compliant with regulations.</span></div>
+  </div>
+ </div>
 </section>
 
-<section id="ballistics" class="bg-mid">
-  <div class="section-inner">
-    <span class="section-label lang-en">Page 03 &nbsp;/&nbsp; Terminal Ballistics</span>
-    <span class="section-label lang-zh">分頁 03 ／ 致命彈道學</span>
-    <h2 class="section-title lang-en">.300 Win Mag<br>Unleashed</h2>
-    <h2 class="section-title lang-zh">.300 Win Mag<br>的狂暴動能</h2>
-    <div class="section-divider"></div>
-
-    <div class="ballist-grid">
-      <div class="ballist-card">
-        <div class="ballist-label lang-en">Service Ammunition — Generation I</div>
-        <div class="ballist-label lang-zh">制式彈藥 第一代</div>
-        <div class="ballist-name">MK 248 Mod 0 (A191)</div>
-        <div class="ballist-stat">
-          <span class="lang-en">Projectile</span><span class="lang-zh">彈頭</span>
-          <span class="lang-en">190gr Sierra MatchKing BTHP</span><span class="lang-zh">190 格令 Sierra MatchKing</span>
-        </div>
-        <div class="ballist-stat">
-          <span class="lang-en">Muzzle Velocity</span><span class="lang-zh">初速</span>
-          <span>~2,900 FPS</span>
-        </div>
-        <div class="ballist-stat">
-          <span class="lang-en">Ballistic Profile</span><span class="lang-zh">彈道特性</span>
-          <span class="lang-en">Flat, extended-range supersonic</span><span class="lang-zh">外彈道平直，超遠程基礎奠定</span>
-        </div>
-        <div class="ballist-stat">
-          <span class="lang-en">Primary Variants</span><span class="lang-zh">適用型號</span>
-          <span>Mod 0 / Mod 1 / Mod 2</span>
-        </div>
-      </div>
-      
-      <div class="ballist-card">
-        <div class="ballist-label lang-en">Service Ammunition — Generation II</div>
-        <div class="ballist-label lang-zh">制式彈藥 第二代</div>
-        <div class="ballist-name">MK 248 Mod 1</div>
-        <div class="ballist-stat">
-          <span class="lang-en">Projectile</span><span class="lang-zh">彈頭</span>
-          <span class="lang-en">220gr heavyweight BTHP</span><span class="lang-zh">220 格令重彈頭</span>
-        </div>
-        <div class="ballist-stat">
-          <span class="lang-en">Muzzle Velocity</span><span class="lang-zh">初速</span>
-          <span>2,850 FPS</span>
-        </div>
-        <div class="ballist-stat">
-          <span class="lang-en">Energy at 500 yds</span><span class="lang-zh">500 碼動能</span>
-          <span class="highlight">~2,450 ft-lbs</span>
-        </div>
-        <div class="ballist-stat">
-          <span class="lang-en">Primary Variants</span><span class="lang-zh">適用型號</span>
-          <span class="lang-en">Mod 5 onward — SOF standard</span><span class="lang-zh">Mod 5 之後標配</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="ballist-card" style="margin-bottom:2rem;">
-      <div class="ballist-label lang-en">Downrange Dominance</div>
-      <div class="ballist-label lang-zh">外彈道絕對優勢</div>
-      <div class="ballist-name lang-en">Where 7.62mm NATO Fails, .300 Win Mag Prevails</div>
-      <div class="ballist-name lang-zh">超越 7.62 NATO 的致命射程</div>
-      <p class="lang-en" style="color:var(--cream); font-size:0.95rem; line-height:1.8;">.300 Winchester Magnum (7.62×67mm) delivers a significantly higher ballistic coefficient alongside a remarkably flat trajectory. While 7.62mm NATO rounds experience a sharp cliff in retained energy beyond 800 meters, the .300 Win Mag maintains supersonic flight well past 1,200 meters — dramatically reducing windage inputs and extending the sniper's lethal engagement envelope to ranges where the enemy has no effective answer.</p>
-      <p class="lang-zh" style="color:var(--cream); font-size:0.95rem; line-height:1.8;">.300 Winchester Magnum（7.62×67mm）擁有極高的彈道係數（BC 值）與平直的彈道。相較於 7.62mm NATO 彈頭在 800 公尺外的斷崖式動能衰減，.300 WM 能夠在 1,200 公尺以上依然維持超音速飛行，並具備極強的抗風偏能力，將狙擊手的致命交戰圈大幅外推。</p>
-    </div>
-
-    <div class="tradeoff-box">
-      <div class="tradeoff-title lang-en">⚠ The Cost of Power — An Honest Technical Assessment</div>
-      <div class="tradeoff-title lang-zh">⚠ 威力的代價</div>
-      <p class="lang-en" style="color:var(--cream); font-size:0.95rem; line-height:1.85;">The brutal <strong style="color:var(--ember);">31.5 ft-lbs of recoil energy</strong> demands significant physical discipline to maintain positional integrity across follow-up shots. More critically, the high chamber pressures and thermal output exact a severe toll on barrel life: while 7.62mm NATO systems routinely endure tens of thousands of rounds, the MK13's precision heavy barrel begins exhibiting measurable throat erosion and accuracy degradation after only <strong style="color:var(--ember);">1,000 to 1,200 rounds</strong> — requiring return to depot for rebarreling.</p>
-      <p class="lang-zh" style="color:var(--cream); font-size:0.95rem; line-height:1.85;">高達 31.5 磅呎的狂暴後座力對射手連續射擊時的姿態控制帶來極大挑戰。高膛壓、高熱量的物理特性使得槍管壽命成了巨大妥協——相比 7.62 NATO 動輒數萬發的壽命，MK13 的精密重槍管在連續發射 <strong style="color:var(--ember);">1,000 至 1,200 發</strong> 後，便會因喉口燒蝕面臨精度衰減，必須送回後方基地更換。</p>
-    </div>
+<section class="s alt" id="dealers">
+ <div class="wrap">
+  <div class="grid2" style="align-items:start">
+   <div class="sh" style="margin:0">
+    <div class="kick"><span class="zh">經銷合作</span><span class="en">For dealers</span></div>
+    <h2 class="zh">成為斯沃博達經銷夥伴</h2><h2 class="en H">Partner with SVOBODA</h2>
+    <p class="zh">建議售價公開透明，經銷價格依合作條件由業務另行報價。英國、德國、美國德州、日本及香港已有經銷，當地消費者請洽各地經銷商；其他地區歡迎洽詢。</p>
+    <p class="en">MSRP is public; dealer pricing is quoted by our sales team based on partnership terms. We have distributors in the UK, Germany, Texas (USA), Japan and Hong Kong. Enquiries from other regions are welcome.</p>
+    <div class="cta" style="margin-top:22px"><a class="btn p" href="#contact"><span class="zh">聯繫業務</span><span class="en">Contact sales</span></a><a class="btn s" href="#downloads"><span class="zh">下載型錄與價目表</span><span class="en">Catalog &amp; price list</span></a></div>
+   </div>
+   <ol class="terms">
+    <li><span class="zh">價目表為建議售價（MSRP），經銷折扣由業務另行報價。</span><span class="en">Price list shows MSRP; dealer discounts are quoted separately.</span></li>
+    <li><span class="zh">EXW 台灣（新北市）交貨，價格不含稅金、關稅及運費。</span><span class="en">EXW Taiwan (New Taipei City); prices exclude taxes, duties and freight.</span></li>
+    <li><span class="zh">全額 T/T 付款後出貨；交期於報價時提供預估。</span><span class="en">100% T/T before shipment; lead time estimated with each quotation.</span></li>
+    <li><span class="zh">最低訂購量可彈性洽談；MK13 經銷訂單以 2 把裝專用外箱出貨。</span><span class="en">Flexible MOQ; MK13 trade orders ship in 2-unit dedicated cartons.</span></li>
+    <li><span class="zh">產品依買方指定規格設定並出貨，當地法規由買方自行負責遵循。</span><span class="en">Configured to buyer-specified specs; buyer is responsible for local compliance.</span></li>
+   </ol>
   </div>
+ </div>
 </section>
 
-<section id="combat" class="bg-dark">
-  <div class="section-inner">
-    <span class="section-label lang-en">Page 04 &nbsp;/&nbsp; Combat Records &amp; Legacy</span>
-    <span class="section-label lang-zh">分頁 04 ／ 實戰紀錄與傳奇</span>
-    <h2 class="section-title lang-en">A Throne Forged<br>in Fire</h2>
-    <h2 class="section-title lang-zh">真槍實彈淬鍊的王座</h2>
-    <div class="section-divider"></div>
-
-    <div class="combat-grid">
-      <div class="combat-card">
-        <div class="combat-op lang-en">Operation Enduring Freedom &nbsp;/&nbsp; Afghanistan</div>
-        <div class="combat-op lang-zh">持久自由行動 ／ 阿富汗</div>
-        <div class="combat-name lang-en">Death in the Hindu Kush</div>
-        <div class="combat-name lang-zh">興都庫什山脈的死亡交戰</div>
-        <p class="unit-body lang-en">In the high-altitude, open terrain of Afghanistan, standard 7.62mm rifles were effectively neutralized by energy decay in mountain-to-mountain engagements. The MK13 series accumulated a documented legacy of confirmed kills at 1,200 to 1,500 meters, successfully suppressing enemy PKM machine gun networks and fundamentally shifting the tactical initiative back to coalition forces.</p>
-        <p class="unit-body lang-zh">在高海拔、開闊地形中，傳統 7.62 NATO 步槍在山對山交火中因能量衰減形同虛設。MK13 系列在阿富汗創造了海量 1,200 至 1,500 公尺的確認擊殺紀錄，成功壓制武裝分子的 PKM 通用機槍火網，徹底改變了交戰主動權。</p>
-      </div>
-      
-      <div class="combat-card">
-        <div class="combat-op lang-en">Operation Iraqi Freedom &nbsp;/&nbsp; Ramadi &amp; Fallujah</div>
-        <div class="combat-op lang-zh">伊拉克自由行動 ／ 拉馬迪・費盧傑</div>
-        <div class="combat-name lang-en">The Overwatch Reaper</div>
-        <div class="combat-name lang-zh">城鎮街區的封鎖死神</div>
-        <p class="unit-body lang-en">In the corridor street-fighting of Ramadi and Fallujah, the MK13 provided decisive long-range overwatch. Its high kinetic energy at extended range allowed direct penetration of the hollow concrete block walls and earthen barriers common in Iraqi urban construction — precisely neutralizing threats sheltering within and behind structures that would have absorbed 7.62mm fire.</p>
-        <p class="unit-body lang-zh">在拉馬迪與費盧傑等城鎮街道戰中，MK13 負責長廊街區封鎖。其大動能優勢能直接貫穿伊拉克城鎮常見的空心磚牆與土質掩體，對躲藏在建築物後的威脅進行精準清除。</p>
-      </div>
-    </div>
-
-    <div style="margin:3rem 0;">
-      <span class="section-label lang-en">The Operators Who Chose It</span>
-      <span class="section-label lang-zh">傳奇射手的選擇</span>
-      <h3 class="section-title">Famous Operators</h3>
-      <div class="operator-grid">
-        <div class="operator-card">
-          <div class="operator-name lang-en">Chris Kyle</div>
-          <div class="operator-name lang-zh">克里斯·凱爾 Chris Kyle</div>
-          <div class="operator-unit lang-en">SEAL Team 3 &nbsp;/&nbsp; "The Devil of Ramadi"</div>
-          <div class="operator-unit lang-zh">SEAL Team 3 ／ 拉馬迪惡魔</div>
-          <p class="operator-body lang-en">In his memoir <em>American Sniper</em>, Kyle explicitly noted that while he rotated between multiple calibers, the .300 Win Mag MK13 was his most trusted long-range instrument — praising its trajectory as near-perfect for the engagement distances he encountered in Iraq. Its flat-shooting performance at extreme range earned his consistent preference in the field.</p>
-          <p class="operator-body lang-zh">美國軍史最致命狙擊手，在自傳《American Sniper》中明確表示，雖然他使用過多種口徑（含 .338 Lapua），但 .300 Win Mag MK13 始終是他最信任、最常使用且最致命的遠距工具。</p>
-        </div>
-        
-        <div class="operator-card">
-          <div class="operator-name lang-en">Robert J. O'Neill</div>
-          <div class="operator-name lang-zh">羅伯特·歐尼爾 Robert J. O'Neill</div>
-          <div class="operator-unit lang-en">DEVGRU (SEAL Team 6) &nbsp;/&nbsp; Senior Operator</div>
-          <div class="operator-unit lang-zh">DEVGRU（SEAL Team 6）核心幹員</div>
-          <p class="operator-body lang-en">Throughout his career in DEVGRU's elite assault squadrons, the MK13 system served as O'Neill's standard sniper platform for hostage rescue and high-value target interdiction missions. The system's single-shot terminal performance made it the natural selection for operations where shot economy and decisive incapacitation were non-negotiable requirements.</p>
-          <p class="operator-body lang-zh">參與「海王之矛」行動的高價值目標獵殺行動，其職業生涯中 Crane 製造的 MK13 Mod 5 與後續 Mod 7 是不可妥協的標準配備。</p>
-        </div>
-      </div>
-    </div>
-
-    <blockquote class="field-quote lang-en">
-      When we transitioned from the M40A6 to the MK13 Mod 7, it felt like stepping off a propeller aircraft directly onto a jet. A thousand yards used to be our limit — a range where we were fighting the wind every shot. On the Mod 7, that's just warm-up distance. Its round is still supersonic at 1,300 meters. For the enemy, that means truly silent, totally unpredictable death.
-      <cite>— U.S. Marine Corps Scout Sniper, on transitioning to the MK13 Mod 7</cite>
-    </blockquote>
-    <blockquote class="field-quote lang-zh">
-      從 M40A6 轉換到 MK13 Mod 7，就像從螺旋槳飛機直接跳進戰鬥機。以前 1,000 碼是我們辛苦對抗風偏的極限；現在在 Mod 7 上，那只是熱身範圍。彈丸在 1,300 公尺後仍保持超音速，帶來絕對、無預警的終端殺傷力。
-      <cite>── 美國海軍陸戰隊偵察狙擊手（Scout Sniper），換裝 Mod 7 後評語</cite>
-    </blockquote>
+<section class="s" id="downloads">
+ <div class="wrap">
+  <div class="sh">
+   <div class="kick"><span class="zh">資料下載</span><span class="en">Downloads</span></div>
+   <h2 class="zh">型錄、價目表與媒體資料</h2><h2 class="en H">Catalog, price list &amp; media kit</h2>
   </div>
+  <div class="dl">
+   <div class="card">
+    <h3 class="zh">經銷型錄</h3><h3 class="en H">Dealer Catalog</h3>
+    <p class="zh">品牌介紹、產品規格與開發中專案。</p><p class="en">Brand story, product specifications and projects in development.</p>
+    <div class="links"><a class="btn s" href="downloads/SVOBODA_Dealer_Catalog_EN.pdf" download>English PDF</a><a class="btn s" href="downloads/SVOBODA_Dealer_Catalog_ZH.pdf" download>中文 PDF</a></div>
+    <small>PDF · approx. 6 MB</small>
+   </div>
+   <div class="card">
+    <h3 class="zh">建議售價表</h3><h3 class="en H">MSRP Price List</h3>
+    <p class="zh">全品項建議售價、物流規格與交易條款。有效期限至 2027/1/31。</p><p class="en">MSRP for all items, logistics data and trade terms. Valid until Jan 31, 2027.</p>
+    <div class="links"><a class="btn s" href="downloads/SVOBODA_MSRP_Price_List_EN.pdf" download>English PDF</a><a class="btn s" href="downloads/SVOBODA_MSRP_Price_List_ZH.pdf" download>中文 PDF</a></div>
+    <small class="zh">自 2027/2/1 起調漲 5%</small><small class="en">5% price adjustment from Feb 1, 2027</small>
+   </div>
+   <div class="card">
+    <h3 class="zh">MOA 2026 媒體資料</h3><h3 class="en H">MOA 2026 Media Kit</h3>
+    <p class="zh">展會發表重點、品牌速覽與攤位實景照片。</p><p class="en">Show announcements, fast facts and booth photos.</p>
+    <div class="links"><a class="btn s" href="downloads/SVOBODA_MOA2026_Media_Kit_EN.pdf" download>English PDF</a><a class="btn s" href="downloads/SVOBODA_MOA2026_Media_Kit_ZH.pdf" download>中文 PDF</a></div>
+    <small class="zh">註明出處即可免費刊登</small><small class="en">Free to publish with credit to SVOBODA</small>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section id="ecosystem" class="bg-steel">
-  <div class="section-inner">
-    <span class="section-label lang-en">Page 05 &nbsp;/&nbsp; Tactical Ecosystem</span>
-    <span class="section-label lang-zh">分頁 05 ／ 戰術生態圈</span>
-    <h2 class="section-title lang-en">Optics, Night Vision<br>&amp; Suppression</h2>
-    <h2 class="section-title lang-zh">周邊附件與光學瞄具</h2>
-    <div class="section-divider"></div>
-
-    <div class="eco-grid">
-      <div class="eco-card">
-        <div class="eco-icon">◎</div>
-        <div class="eco-title lang-en">The Nightforce Optics Standard</div>
-        <div class="eco-title lang-zh">Nightforce 光學崛起</div>
-        <p class="eco-body lang-en">From early Leupold fixed-power glass to the Mod 5/7-era Nightforce NXS variable-power combat scopes (3.5-15x and 5.5-22x), the optic progression mirrors the platform's own evolution. The Horus reticle's "Christmas tree" grid pattern empowers the shooter to apply real-time wind and elevation holds across multiple target distances without breaking position to dial — a decisive speed advantage in dynamic engagements.</p>
-        <p class="eco-body lang-zh">從早期 Leupold 固定倍率瞄準鏡，演進到 Mod 5/7 標準化的 Nightforce 高倍率戰術光學（NXS 3.5-15x / 5.5-22x）。搭配 Horus「聖誕樹」動態網格分劃，副射手與狙擊手可即時判讀首發彈著偏移，數秒內完成高低與風偏補償，完全無需轉動旋鈕。</p>
-      </div>
-      
-      <div class="eco-card">
-        <div class="eco-icon">◈</div>
-        <div class="eco-title lang-en">Clip-On Night Vision Integration</div>
-        <div class="eco-title lang-zh">夜間作戰優勢—— 直列夾式夜視配置</div>
-        <p class="eco-body lang-en">The Remington MARS rail (30 MOA on Mod 2 / 20 MOA on Mod 5) and the Badger Ordnance IMUNS provide a rigid forward-mount platform for clip-on devices like the AN/PVS-30. This architecture allows the operator to mount heavy night-vision optics directly in front of the daytime scope — transitioning between full-light and no-light environments while preserving the original daytime zero without any re-engagement.</p>
-        <p class="eco-body lang-zh">雷明頓原廠 MARS 導軌或 Badger Ordnance 生產的 IMUNS 整合式模組化夜視鏡安裝系統。這套剛性前置導軌容許狙擊手在白晝瞄準鏡前直接「夾上」沉重的 AN/PVS-30 晝夜通用夜視儀，在環境切換時完全不損失原始歸零精度。</p>
-      </div>
-      
-      <div class="eco-card">
-        <div class="eco-icon">⊕</div>
-        <div class="eco-title lang-en">KAC Quick-Detach Suppression</div>
-        <div class="eco-title lang-zh">KAC 快速拆裝消音系統</div>
-        <p class="eco-body lang-en">The Mod 3 and Mod 5 muzzle profiles were optimized specifically to interface with the KAC MK11 quick-detach suppressor. Beyond the substantial reduction in muzzle flash and report, the suppressor's internal baffle geometry measurably reduces muzzle rise — significantly improving the shooter's ability to track impacts through the scope and execute rapid, accurate follow-up shots.</p>
-        <p class="eco-body lang-zh">Mod 3 與 Mod 5 槍管輪廓設計了專用槍口錐度，可完美搭配 KAC MK11 快拆消音器。除了降低 .300 WM 的巨大聲響與火焰，內部隔板還兼具高效制退器功能，減少槍口上跳，幫助狙擊手即時追蹤彈道與彈著點。</p>
-      </div>
-    </div>
+<section class="s alt" id="media">
+ <div class="wrap">
+  <div class="sh">
+   <div class="kick"><span class="zh">媒體專區</span><span class="en">Media</span></div>
+   <h2 class="zh">MOA 2026 攤位實景</h2><h2 class="en H">MOA 2026 booth photos</h2>
+   <p class="zh">持 PRESS 證的媒體可在攤位自由拍攝；媒體及 YouTuber 可預約 M107 擊發體驗，請洽現場人員或與 Kurt 聯繫。</p>
+   <p class="en">PRESS badge holders are welcome to photograph the booth. Media and YouTubers can arrange an M107 live-fire experience; ask our staff or contact Kurt.</p>
   </div>
+  <div class="gal">
+   <figure><img src="assets/img/m2-wall.jpg" alt="M2 concept wall" loading="lazy" width="857" height="1120"><figcaption><span class="zh">M2 霰彈槍系列概念槍展示牆</span><span class="en">M2 shotgun series concept wall</span></figcaption></figure>
+   <div class="stack">
+    <figure><img src="assets/img/booth-1.jpg" alt="MK13 Mod 5 on display" loading="lazy" width="1600" height="719"><figcaption><span class="zh">MK13 Mod 5 現場展示</span><span class="en">MK13 Mod 5 on display</span></figcaption></figure>
+    <figure><img src="assets/img/booth-2.jpg" alt="Booth B-127 display tables" loading="lazy" width="1600" height="719"><figcaption><span class="zh">M200 與 MK13 Mod 5 展示桌</span><span class="en">M200 and MK13 Mod 5 display tables</span></figcaption></figure>
+   </div>
+  </div>
+  <div class="walls">
+   <figure><img src="assets/img/wall-usmc.jpg" alt="USMC evolution wall" loading="lazy" width="857" height="1230"><figcaption><span class="zh">美國海軍陸戰隊 1966–2018</span><span class="en">USMC 1966–2018</span></figcaption></figure>
+   <figure><img src="assets/img/wall-army.jpg" alt="US Army evolution wall" loading="lazy" width="857" height="1230"><figcaption><span class="zh">美國陸軍 1988–2021</span><span class="en">U.S. Army 1988–2021</span></figcaption></figure>
+   <figure><img src="assets/img/wall-socom.jpg" alt="Navy / SOCOM evolution wall" loading="lazy" width="857" height="1230"><figcaption><span class="zh">海軍／SOCOM 2000–2013</span><span class="en">Navy / SOCOM 2000–2013</span></figcaption></figure>
+  </div>
+  <div class="usage"><span class="zh">本頁所有照片及圖片<b>註明出處即可免費刊登</b>，歡迎與 Kurt 聯繫獲得更多資訊及高解析檔案。</span><span class="en">All photos and images are <b>free to publish with credit to SVOBODA</b>. Contact Kurt for more information and high-resolution files.</span></div>
+ </div>
 </section>
 
-<section id="epilogue">
-  <div class="epilogue-title lang-en">The Undisputed Throne of Medium-Caliber Bolt-Action</div>
-  <div class="epilogue-title lang-zh">中口徑栓動狙擊槍的功勳王座</div>
-  
-  <p class="epilogue-body lang-en">The MK13 family defined the paradigm of American SOF ultra-long-range precision engagement for two decades, built on the perfect triad of proven commercial architecture, purpose-designed heavy ammunition, and handcrafted special operations gunsmithing.</p>
-  <p class="epilogue-body lang-zh">MK13 家族透過「成熟商業結構 + 特製重彈 + 特戰手工精準工藝」的完美鐵三角，定義了 21 世紀前二十年美軍超遠距離精準消滅戰術的範式。</p>
-  
-  <div class="succession">
-    <span class="active">MK13 Mod 7</span>
-    <span class="arrow">→</span>
-    <span class="lang-en">Barrett MK22 MRAD</span>
-    <span class="lang-zh">Barrett MK22 (MRAD)</span>
+<section class="s" id="contact">
+ <div class="wrap">
+  <div class="sh">
+   <div class="kick"><span class="zh">聯絡我們</span><span class="en">Contact</span></div>
+   <h2 class="zh">經銷、媒體與產品洽詢</h2><h2 class="en H">Dealers, media &amp; product enquiries</h2>
   </div>
-  
-  <p class="epilogue-body lang-en" style="font-size:0.95rem; opacity:0.8;">As the operational environment continues to evolve, SOCOM's Advanced Sniper Rifle (ASR) program has formally transitioned the long-range precision role to the Barrett MK22 — a multi-caliber platform capable of rapid conversion between .300 Win Mag, .338 Lapua Magnum, and 7.62mm NATO. Yet what the MK13 wrote in blood across the mountains of Afghanistan and the streets of Iraq has already secured its permanent place in the annals of precision weapons history.</p>
-  <p class="epilogue-body lang-zh" style="font-size:0.95rem; opacity:0.8;">MK13 系列以商用現貨結構核心、特製重型比賽彈藥，以及客製化特戰槍匠工藝的完美三角組合，定義了 21 世紀前二十年的遠距離精準作戰準則。隨著作戰需求轉向快速多口徑適應性，USSOCOM 已開始轉向先進狙擊步槍（ASR）計劃，將遠距重任交給多口徑 Barrett MK22（MRAD）。然而，MK13 家族在數十年持續戰爭中累積的歷史傳奇與作戰紀錄，確保了其在戰鬥驗證栓動狙擊武器系統中的不朽地位。</p>
+  <div class="contact">
+   <div class="card person">
+    <h3 class="zh">陳智昱 Kurt Chen</h3><h3 class="en H">Kurt Chen</h3>
+    <div class="r"><span class="zh">業務代表・經銷、媒體及國際業務</span><span class="en">Sales Representative · Dealers, media &amp; international sales</span></div>
+    <dl>
+     <div><dt><span class="zh">手機</span><span class="en">MOBILE</span></dt><dd><a href="tel:+886913899801"><span class="zh">0913-899-801</span><span class="en">+886 913 899 801</span></a></dd></div>
+     <div><dt>WHATSAPP</dt><dd>svobodakurz</dd></div>
+     <div><dt>EMAIL</dt><dd><a href="mailto:service@svoboda.com.tw">service@svoboda.com.tw</a></dd></div>
+     <div><dt>FACEBOOK</dt><dd><a href="https://www.facebook.com/SvobodaAirsoft" target="_blank" rel="noopener">facebook.com/SvobodaAirsoft</a></dd></div>
+    </dl>
+   </div>
+   <div class="card">
+    <h3 class="zh">SVOBODA Co., Ltd.</h3><h3 class="en H">SVOBODA Co., Ltd.</h3>
+    <p class="zh">新北市中和區中正路 738 號 3 樓（23511）<br>電話 02-8226-9485</p>
+    <p class="en">3F., No. 738, Zhongzheng Rd., Zhonghe Dist.,<br>New Taipei City 23511, Taiwan<br>Tel +886-2-8226-9485</p>
+    <div class="note" style="margin-top:18px"><span class="zh">MOA 2026 期間，歡迎直接到台北世貿一館 B-127 找我們。</span><span class="en">During MOA 2026, find us at Taipei World Trade Center Hall 1, Booth B-127.</span></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<footer>
-  <span class="lang-en">MK13 Sniper Weapon System (SWS) &nbsp;/&nbsp; Historical &amp; Educational Reference &nbsp;/&nbsp; NSWC Crane &nbsp;/&nbsp; .300 Winchester Magnum &nbsp;/&nbsp; GWOT Era Precision Weapons Documentation</span>
-  <span class="lang-zh">MK13 狙擊武器系統（SWS）資料網站 ／ 僅供教育與歷史研究用途 ／ NSWC CRANE ／ .300 WINCHESTER MAGNUM</span>
-</footer>
+<div class="haz"></div>
+<footer><div class="wrap">
+ <span class="tl">BEYOND AIRSOFT. RUN A GUN.</span>
+ <span>© 2026 SVOBODA Co., Ltd. · Profession and Perfection · Made in Taiwan</span>
+</div></footer>
 
 <script>
-function toggleLanguage() {
-  const body = document.body;
-  if (body.classList.contains('lang-en')) {
-    body.classList.remove('lang-en');
-    body.classList.add('lang-zh');
-    document.documentElement.lang = 'zh-TW';
-  } else {
-    body.classList.remove('lang-zh');
-    body.classList.add('lang-en');
-    document.documentElement.lang = 'en';
+(function(){
+  var root=document.documentElement;
+  function set(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l==='en'?'en':'zh-Hant');
+    document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.set===l)});
+    try{localStorage.setItem('sv-lang',l)}catch(e){}
   }
-}
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.unit-card, .ballist-card, .eco-card, .combat-card, .operator-card, .acq-item, .core-spec').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-  observer.observe(el);
-});
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  try{saved=localStorage.getItem('sv-lang')}catch(e){}
+  var nav=(navigator.language||'').toLowerCase();
+  set(q==='en'||q==='zh'?q:(saved||(nav.indexOf('zh')===0?'zh':'en')));
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open')})});
+})();
 </script>
 </body>
 </html>
