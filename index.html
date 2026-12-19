@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -428,17 +428,17 @@ footer .tl{font-family:'Archivo Black';color:var(--tx);font-size:16px}
 <script>
 (function(){
   var root=document.documentElement;
-  function set(l){
+  function set(l,remember){
     root.setAttribute('data-lang',l);
     root.setAttribute('lang',l==='en'?'en':'zh-Hant');
     document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.set===l)});
-    try{localStorage.setItem('sv-lang',l)}catch(e){}
+    if(remember){try{localStorage.setItem('sv-lang-choice',l)}catch(e){}}
   }
+  // Default language: English. Only a ?lang= parameter or the visitor's own click on 中/EN overrides it.
   var q=new URLSearchParams(location.search).get('lang'), saved=null;
-  try{saved=localStorage.getItem('sv-lang')}catch(e){}
-  var nav=(navigator.language||'').toLowerCase();
-  set(q==='en'||q==='zh'?q:(saved||(nav.indexOf('zh')===0?'zh':'en')));
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  try{saved=localStorage.getItem('sv-lang-choice')}catch(e){}
+  set(q==='en'||q==='zh'?q:(saved==='zh'||saved==='en'?saved:'en'));
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
   document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open')})});
 })();
 </script>
